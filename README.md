@@ -14,3 +14,4 @@ chmod +x install.sh
 #### Firefox
 
 Buscar `about:profile` y encontrar la ruta, luego crear el archivo `chrome`.  
+Luego `ln -s ~dotfiles/firefox/userChrome.css [ruta-completa/chrome/]`
