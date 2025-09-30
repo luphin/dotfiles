@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Este script crea enlaces simbólicos para los directorios de configuración
+# Este script crea enlaces simbólicos para directorios y archivos de configuración
 # que están en el repositorio de dotfiles.
 
 # ----------------------------------------------------
@@ -9,17 +9,25 @@
 
 # Directorio de donde se ejecuta el script (debe ser el directorio de dotfiles)
 DOTFILES_DIR=$(pwd)
-# Directorio de destino para la mayoría de las configuraciones (XDG Base Directory)
+# Directorio de destino para las configuraciones XDG
 CONFIG_DIR="$HOME/.config"
+# Directorio de destino para los archivos directos en ~
+HOME_DIR="$HOME"
 
 # Lista de directorios de configuración a enlazar dentro de ~/.config
-# (Estos nombres deben coincidir con las carpetas en el repositorio)
 CONFIG_DIRS=(
     "aerospace"
     "doom"
+    "firefox"
     "kitty"
     "nvim"
     "starship"
+)
+
+# Lista de archivos de configuración a enlazar directamente dentro de ~
+HOME_FILES=(
+    ".zshrc"
+		".tmux.conf"
 )
 
 # ----------------------------------------------------
@@ -30,17 +38,20 @@ CONFIG_DIRS=(
 create_symlink() {
     local source_path="$1"
     local target_path="$2"
+    local type="$3" # 'DIR' o 'FILE'
 
-    # Verificar si el enlace ya existe y si es correcto
+    # Verificar si el enlace ya existe y es correcto
     if [ -L "$target_path" ]; then
         echo "Enlace simbólico existente: $target_path"
     # Verificar si ya existe algo en el destino (no es un enlace)
-    elif [ -d "$target_path" ]; then
+    elif [ "$type" == "DIR" ] && [ -d "$target_path" ]; then
         echo "Advertencia: El directorio $target_path ya existe. Se recomienda moverlo antes de crear el enlace."
+    elif [ "$type" == "FILE" ] && [ -f "$target_path" ]; then
+        echo "Advertencia: El archivo $target_path ya existe. Se recomienda moverlo/renombrarlo antes de crear el enlace."
     else
         # Crear el enlace simbólico (ln -s) y forzar la sobreescritura si es necesario (f)
         ln -sf "$source_path" "$target_path"
-        echo "Creado enlace simbólico: $target_path -> $source_path"
+        echo "Creado enlace simbólico ($type): $target_path -> $source_path"
     fi
 }
 
@@ -50,23 +61,34 @@ create_symlink() {
 
 echo "Iniciando la instalación de Dotfiles..."
 
-# Asegurarse de que el directorio ~/.config exista
+# --- a) Enlazar directorios en ~/.config ---
 mkdir -p "$CONFIG_DIR"
-echo "Directorio base de configuración: $CONFIG_DIR"
-echo "---"
+echo "--- Enlazando directorios en $CONFIG_DIR ---"
 
-# Iterar sobre los directorios de configuración
 for dir_name in "${CONFIG_DIRS[@]}"; do
     SOURCE="$DOTFILES_DIR/$dir_name"
     TARGET="$CONFIG_DIR/$dir_name"
     
-    # Asegurarse de que la fuente exista
     if [ -d "$SOURCE" ]; then
-        create_symlink "$SOURCE" "$TARGET"
+        create_symlink "$SOURCE" "$TARGET" "DIR"
     else
         echo "Error: Directorio fuente no encontrado: $SOURCE"
     fi
 done
 
+# --- b) Enlazar archivos directos en ~ ---
+echo "--- Enlazando archivos directos en $HOME_DIR ---"
+
+for file_name in "${HOME_FILES[@]}"; do
+    SOURCE="$DOTFILES_DIR/$file_name"
+    TARGET="$HOME_DIR/$file_name"
+    
+    if [ -f "$SOURCE" ]; then
+        create_symlink "$SOURCE" "$TARGET" "FILE"
+    else
+        echo "Error: Archivo fuente no encontrado: $SOURCE"
+    fi
+done
+
 echo "---"
-echo "Instalación completada. Reinicia tu shell para aplicar los cambios."
+echo "Instalación completada. Reinicia tu shell o ejecuta 'source ~/.zshrc' para aplicar los cambios."
