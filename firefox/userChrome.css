@@ -1,0 +1,3 @@
+html:not([privatebrowsingmode="temporary"]) #TabsToolbar {
+	visibility: collapse !important;
+}
