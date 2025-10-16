@@ -143,7 +143,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
 
 # -- pnpm --
-export PNPM_HOME="/Users/nightblue/Library/pnpm"
+export PNPM_HOME=$HOME/Library/pnpm
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
