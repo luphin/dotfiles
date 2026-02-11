@@ -50,16 +50,14 @@ return {
 				end,
 				desc = "Old (recent) files",
 			},
-			-- { "<leader><space>", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
 			{ "<leader>b", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
-			-- { "<leader>p", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
-
 			{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find" },
 			{ "<leader>fm", "<cmd>Telescope marks<cr>", desc = "Marks" },
-			{ "<leader>fw", "<cmd>Telescope live_grep<cr>", desc = "Grep files" },
-			{ "<leader>fd", "<cmd>Telescope diagnostics<cr>", desc = "diagnostics" },
+			{ "<leader>fp", "<cmd>Telescope live_grep<cr>", desc = "Grep Project files" },
+			{ "<leader>fd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
+			{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Tags" },
 			{
-				"<leader>fb",
+				"<leader>fl",
 				function()
 					require("telescope.builtin").live_grep({
 						prompt_title = "grep open files",
