@@ -56,7 +56,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup({ { import = "luis.plugins" }, { import = "luis.plugins.lsp" } }, {
+require("lazy").setup({ { import = "luis.plugins" } }, {
 	ui = {
 		icons = vim.g.have_nerd_font and {} or {
 			cmd = "⌘",
@@ -85,13 +85,6 @@ require("lazy").setup({ { import = "luis.plugins" }, { import = "luis.plugins.ls
 
 vim.o.background = "dark"
 vim.cmd([[colorscheme gruvbox]])
-
--- telescope binds
-local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader>ff", builtin.find_files, {})
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, {})
-vim.keymap.set("n", "<leader>fb", builtin.buffers, {})
-vim.keymap.set("n", "<leader>fh", builtin.help_tags, {})
 
 -- nvim-tree binds
 vim.api.nvim_set_keymap("n", "<leader>e", ":NvimTreeToggle<CR>", { noremap = true, silent = true })
