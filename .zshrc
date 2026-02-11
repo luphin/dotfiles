@@ -148,7 +148,6 @@ case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
-# -- pnpm end --
 
 # -- nvm --
 export NVM_DIR="$HOME/.nvm"   
@@ -165,3 +164,8 @@ eval "$(pyenv init - zsh)"
 
 # -- kubernetes - kibectl  autocomplete -- 
 source <(kubectl completion zsh)
+
+# -- bun --
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
