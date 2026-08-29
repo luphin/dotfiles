@@ -6,7 +6,7 @@
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
-(setq user-full-name "lzegarra"
+(setq user-full-name "lszegarra"
       user-mail-address "sebaszegarra@gmail.com")
 
 
@@ -70,12 +70,12 @@
          :immediate-finish t
          :unnarrowed t)
         ("r" "reference" plain "%?"
-         :if-new (file+head "reference/${title}.org"
+         :if-new (file+head "reference/${slug}.org"
                             "#+title: ${title}\n")
          :immediate-finish t
          :unnarrowed t)
         ("a" "article" plain "%?"
-         :if-new (file+head "articles/${title}.org"
+         :if-new (file+head "articles/${slug}.org"
                             "#+title: ${title}\n#+filetags: :article:\n")
          :immediate-finish t
          :unnarrowed t)
@@ -97,7 +97,7 @@
          ("C-c n j" . org-roam-dailies-capture-today))
   :config
   ;; If you're using a vertical completion framework, you might want a more informative completion interface
-  (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
+  (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:20}" 'face 'org-tag)))
   (org-roam-db-autosync-mode)
   ;; If using org-roam-protocol
   (require 'org-roam-protocol))
@@ -115,6 +115,7 @@
   :ensure t
   :commands vterm)
 
+;; Activate converts Romaji keystrokes directly into Japanese characters
 ;; (setq default-input-method "japanese")
 
 (general-define-key
@@ -126,10 +127,21 @@
 ;; Dictionaries configuration
 (after! ispell
   (setq ispell-program-name "hunspell")
-  (setq ispell-dictionary "en_US")
+  
+  ;; Set the combined dictionary as default
+  (setq ispell-dictionary "en_US,es_CL")
+  
+  ;; Define the multi-dict entry in ispell-dictionary-alist
   (setq ispell-dictionary-alist
-        '(("en_US" "[[:alpha:]]" "[^[:alpha:]]" "[']" nil ("-d" "en_US") nil utf-8)
-          ("es_CL" "[[:alpha:]]" "[^[:alpha:]]" "[']" nil ("-d" "es_CL") nil utf-8))))
+        '(("en_US,es_CL"
+           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
+           ("-d" "en_US,es_CL") nil utf-8)
+          ("en_US"
+           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
+           ("-d" "en_US") nil utf-8)
+          ("es_CL"
+           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
+           ("-d" "es_CL") nil utf-8))))
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
