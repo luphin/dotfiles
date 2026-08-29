@@ -1,21 +1,31 @@
-return {
-	"folke/todo-comments.nvim",
-	event = { "BufReadPre", "BufNewFile" },
-	dependencies = { "nvim-lua/plenary.nvim" },
-	config = function()
-		local todo_comments = require("todo-comments")
+return{
+  "folke/todo-comments.nvim",
+  dependencies = { "nvim-lua/plenary.nvim" },
+  opts = {
 
-		-- set keymaps
-		local keymap = vim.keymap -- for conciseness
+		vim.keymap.set("n", "]t", function()
+			require("todo-comments").jump_next()
+		end, { desc = "Next todo comment" }),
+		-- BUG: este es un bug 
+		-- INFO: informacion
+		-- WARNING: sera?
+		-- TESTING: testing?
+		-- OPTIM: TIME
+		-- ISSUE: sa
+		-- FIXIT: kasjdf
+		-- FIXME: ksdjf
+		-- HACK: hack
+		-- PERF: aaura?
+		-- NOTE: inromation
 
-		keymap.set("n", "]t", function()
-			todo_comments.jump_next()
-		end, { desc = "Next todo comment" })
+		vim.keymap.set("n", "[t", function()
+			require("todo-comments").jump_prev()
+		end, { desc = "Previous todo comment" }),
 
-		keymap.set("n", "[t", function()
-			todo_comments.jump_prev()
-		end, { desc = "Previous todo comment" })
+		-- You can also specify a list of valid jump keywords
 
-		todo_comments.setup()
-	end,
+		vim.keymap.set("n", "]t", function()
+			require("todo-comments").jump_next({keywords = { "ERROR", "WARNING" }})
+		end, { desc = "Next error/warning todo comment" }),
+  }
 }
