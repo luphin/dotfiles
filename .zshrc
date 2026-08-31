@@ -139,9 +139,6 @@ source <(fzf --zsh)
 # Open fzg in tmux popup if on tmux, otherwise use --height mode
 export FZF_DEFAULT_OPTS='--height 40% --tmux bottom,40% --layout reverse --border top'
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
-
 # -- pnpm --
 export PNPM_HOME=$HOME/Library/pnpm
 case ":$PATH:" in
@@ -149,10 +146,8 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-# -- nvm --
-export NVM_DIR="$HOME/.nvm"   
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm   
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# -- fnm (fast node manager) --
+eval "$(fnm env --use-on-cd --shell zsh)"
 
 # -- Zoxide --
 eval "$(zoxide init zsh)"
