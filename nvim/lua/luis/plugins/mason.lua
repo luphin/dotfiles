@@ -79,5 +79,20 @@ return {
 			},
 		})
 
+		vim.lsp.config('pyright', {
+			capabilities = capabilities,
+			settings = {
+				python = {
+					-- venvPath = ".",      -- Look in the current working directory
+					-- venv = ".venv",      -- Name of your virtual environment folder
+					analysis = {
+						autoSearchPaths = true,
+						useLibraryCodeForTypes = true,
+						diagnosticMode = "workspace",
+					},
+				},
+			},
+		})
+
 	end,
 }

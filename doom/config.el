@@ -130,18 +130,10 @@
   
   ;; Set the combined dictionary as default
   (setq ispell-dictionary "en_US,es_CL")
-  
-  ;; Define the multi-dict entry in ispell-dictionary-alist
-  (setq ispell-dictionary-alist
-        '(("en_US,es_CL"
-           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
-           ("-d" "en_US,es_CL") nil utf-8)
-          ("en_US"
-           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
-           ("-d" "en_US") nil utf-8)
-          ("es_CL"
-           "[[:alpha:]]" "[^[:alpha:]]" "[']" nil
-           ("-d" "es_CL") nil utf-8))))
+	;; ispell-set-spellchecker-params has to be called
+	;; before ispell-hunspell-add-multi-dic will work
+	(ispell-set-spellchecker-params)
+	(ispell-hunspell-add-multi-dic "en_US,es_CL"))
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
