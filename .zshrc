@@ -1,16 +1,8 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-
 # Add doom emcas to the Path
 export PATH=$HOME/.config/emacs/bin:$PATH
 
@@ -81,7 +73,7 @@ eval "$(starship init zsh)"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting web-search)
+plugins=(zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -130,9 +122,6 @@ setopt hist_verify
 bindkey '^[[A' history-search-backward
 bindkey '^[[B' history-search-forward
 
-# -- Eza --  
-alias ls="eza --icons=always"
-
 # -- FZF -- 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
@@ -164,3 +153,40 @@ source <(kubectl completion zsh)
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# alias
+## -- Eza --
+# alias ls='eza --group-directories-first --icons=auto --color=auto'
+### Long views
+alias l='eza -blF --git --header --group-directories-first --icons=auto --color=auto'
+alias ll='eza -la --git --header --octal-permissions --group-directories-first --icons=auto --color=auto'
+alias la='eza -la --git --header --group-directories-first --icons=auto --color=auto'
+alias lm='eza -l --git --header --sort=modified --reverse --group-directories-first --icons=auto --color=auto'
+### Compact and specialist views
+alias l1='eza --oneline --group-directories-first --icons=auto --color=auto'
+alias lt='eza --tree --level=2 --group-directories-first --icons=auto --color=auto'
+alias l.='eza -a --oneline --color=never | grep -E "^\."'
+
+## -- Web-search --
+typeset -A SEARCH_ENGINES
+SEARCH_ENGINES=(
+  google   "https://www.google.com/search?q="
+	ddg "https://www.duckduckgo.com/?q="
+  youtube  "https://www.youtube.com/results?search_query="
+  github  "https://github.com/search?q="
+  stackoverflow  "https://stackoverflow.com/search?q="
+  mozilla "https://developer.mozilla.org/en-US/search?q="
+	archlinux "https://wiki.archlinux.org/index.php?search="
+)
+# ----------------------------------------
+_search() {
+  local url="${SEARCH_ENGINES[$1]}"
+  shift
+  local query="${(j:+:)@}"   # join words with +
+  open "${url}${query}" >/dev/null 2>&1   # macOS: 'open`, linux: 'xdg-open'
+}
+
+for key in ${(k)SEARCH_ENGINES}; do
+  alias $key="_search $key"
+done
