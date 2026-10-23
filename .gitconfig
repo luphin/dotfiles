@@ -1,0 +1,12 @@
+[init]
+	defaultBrach = main
+[core]
+	excludesFile = ~/.gitignore
+	editor = nvim
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[include]
+	path = ~/.gitignore.private
