@@ -22,12 +22,14 @@ CONFIG_DIRS=(
     "kitty"
     "nvim"
     "starship"
+		"tmux"
 )
 
 # Lista de archivos de configuración a enlazar directamente dentro de ~
 HOME_FILES=(
     ".zshrc"
-		".tmux.conf"
+		".gitignore"
+		".gitconfig"
 )
 
 # ----------------------------------------------------
