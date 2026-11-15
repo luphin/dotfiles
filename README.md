@@ -1,17 +1,29 @@
-#### Clonar repo
+# Instructions
 
-`git clone <URL_DE_TU_REPOSITORIO> ~/dotfiles`
-
-#### install.sh
+## install.sh
 
 ```bash 
+# permissions
 chmod +x install.sh
 
 ./install.sh
 ```
 
 
-#### Firefox
+## Firefox customization
 
-Buscar `about:profile` y encontrar la ruta, luego crear el archivo `chrome`.  
-Luego `ln -s ~dotfiles/firefox/userChrome.css [ruta-completa/chrome/]`
+Go to `about:profile` and look for the files routes, then create direcory `chrome` inside.  
+Before that use `ln -s ~dotfiles/firefox/userChrome.css [<route>/chrome/]` to create a link
+
+
+## Docs
+
+### Create HomeBrew file packages snapshot
+```bash
+brew bundle dump --file=./Brewfile 
+
+```
+### Usage this snapshot to a fresh machine
+```bash
+brew bundle --file=~/Brewfile
+```
