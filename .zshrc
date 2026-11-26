@@ -155,6 +155,15 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 
+# -- privacy for llms--
+## On Claude this config dishable remote-control
+export DO_NOT_TRACK=1              # Claude Code, Bun, Supabase
+export DISABLE_ERROR_REPORTING=1   # Claude Code (Sentry)
+export WRANGLER_SEND_METRICS=false # Cloudefare
+export ASTRO_TELEMETRY_DISABLED=1
+#export NEXT_TELEMETRY_DISABLED=1
+export VERCEL_TELEMETRY_DISABLED=1
+
 # alias
 ## -- Eza --
 # alias ls='eza --group-directories-first --icons=auto --color=auto'
