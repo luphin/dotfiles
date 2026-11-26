@@ -1,3 +1,5 @@
+# Result of : brew bundle dump --file=./Brewfile
+
 tap "anomalyco/tap"
 tap "d12frosted/emacs-plus", trusted: true
 tap "derailed/k9s"
