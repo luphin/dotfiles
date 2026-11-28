@@ -35,6 +35,8 @@ vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 
 vim.opt.confirm = true
+-- Persist undo history to disk (~/.local/state/nvim/undo) across sessions
+vim.opt.undofile = true
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.wrap = false

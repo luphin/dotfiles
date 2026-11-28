@@ -145,8 +145,10 @@ eval "$(zoxide init zsh)"
 # -- pyenv -- link https://github.com/pyenv/pyenv?tab=readme-ov-file#getting-pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-# --no-rehash: ~136ms -> ~44ms. Run `pyenv rehash` after installing a version/package with CLI tools
-eval "$(pyenv init - --no-rehash zsh)"
+# Shims only instead of `pyenv init` (~50ms -> 0ms). install/global/local and
+# .python-version keep working; only `pyenv shell` is unavailable.
+# Run `pyenv rehash` after installing a version/package that adds CLI tools.
+export PATH="$PYENV_ROOT/shims:$PATH"
 
 # -- kubernetes - kibectl  autocomplete -- 
 # Cached: regenerated only when the kubectl binary changes (~30ms saved)
