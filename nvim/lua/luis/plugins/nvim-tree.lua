@@ -10,10 +10,7 @@ return {
 		-- optionally enable 24-bit colour
 		vim.opt.termguicolors = true
 
-		-- empty setup using defaults
-		require("nvim-tree").setup()
-
-		-- OR setup with some options
+		-- Una sola llamada: cada setup() reinicia la config anterior
 		require("nvim-tree").setup({
 			sort = {
 				sorter = "case_sensitive",
@@ -21,16 +18,11 @@ return {
 			view = {
 				width = 30,
 			},
+			filters = {
+				dotfiles = false, -- H alterna mostrar/ocultar dotfiles
+			},
 			renderer = {
 				group_empty = true,
-			},
-			filters = {
-				dotfiles = true,
-			},
-		})
-
-		require("nvim-tree").setup({
-			renderer = {
 				icons = {
 					show = {
 						git = true,

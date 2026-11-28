@@ -1,17 +1,14 @@
 return {
 	"mason-org/mason.nvim",
 	dependencies = {
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		"mason-org/mason-lspconfig.nvim",
 		"hrsh7th/cmp-nvim-lsp",
 	},
 	config = function()
-
-		-- import cmp-nvim-lsp plugin
-		local cmp_nvim_lsp = require("cmp_nvim_lsp")
-
-		-- used to enable autocompletion (assign to every lsp server config)
-		local capabilities = cmp_nvim_lsp.default_capabilities()
+		-- Capabilities de nvim-cmp para todos los servidores
+		vim.lsp.config("*", {
+			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+		})
 
 		require("mason").setup()
 		require("mason-lspconfig").setup({
@@ -25,36 +22,28 @@ return {
 				"pyright",
 				"astro",
 			},
-			automatic_enable = true,
+			-- Activa los servidores instalados en mason, salvo los excluidos.
+			-- pylsp: duplica diagnósticos con pyright.
+			automatic_enable = {
+				exclude = { "pylsp" },
+			},
 		})
 
 		-- Lua (lua-language-server)
-		vim.lsp.config('lua_ls', {
-			capabilities =  capabilities,
+		vim.lsp.config("lua_ls", {
 			settings = {
 				Lua = {
 					diagnostics = {
-						globals = { 'vim' },
+						globals = { "vim" },
 					},
 					completion = {
 						callSnippet = "Replace",
-					}
+					},
 				},
 			},
 		})
 
-		vim.lsp.config('astro', {
-			settings = {
-				capabilities = capabilities,
-				filetypes = {
-					"astro",
-				}
-			}
-		})
-
-
 		vim.lsp.config("tailwindcss", {
-			capabilities = capabilities,
 			filetypes = {
 				"astro",
 				"html",
@@ -79,12 +68,9 @@ return {
 			},
 		})
 
-		vim.lsp.config('pyright', {
-			capabilities = capabilities,
+		vim.lsp.config("pyright", {
 			settings = {
 				python = {
-					-- venvPath = ".",      -- Look in the current working directory
-					-- venv = ".venv",      -- Name of your virtual environment folder
 					analysis = {
 						autoSearchPaths = true,
 						useLibraryCodeForTypes = true,
@@ -93,6 +79,5 @@ return {
 				},
 			},
 		})
-
 	end,
 }
