@@ -46,7 +46,7 @@
 
 (setq org-roam-file-extensions '("org"))
 
-;; Agenda: org notes in ~/notes/org, ~/notes/roam and ~/notes/sync (GTD).
+;; Agenda: org notes in ~/notes/org, ~/notes/roam and ~/notes/sync-org (GTD).
 ;; Moved here from custom.el.
 (defun my/org-agenda-refresh-files (&rest _)
   "Use every .org file under ~/notes/{org,roam,sync-org} as an agenda file.
@@ -59,9 +59,10 @@ Recomputed each time the agenda opens, so new notes are picked up without restar
 (advice-add 'org-agenda :before #'my/org-agenda-refresh-files)
 (my/org-agenda-refresh-files)
 
-;; Capture into the Syncthing folder (~/notes/sync-org) so tasks reach the phone (beorg).
-(setq +org-capture-todo-file "~/notes/sync-org/todo.org"
-      +org-capture-notes-file "~/notes/sync-org/refile.org")
+;; Capture into the Syncthing folder (~/notes/sync-org) so it reaches the phone (beorg):
+;; TODOs go to the refile.org inbox, plain notes to notes.org.
+(setq +org-capture-todo-file "~/notes/sync-org/refile.org"
+      +org-capture-notes-file "~/notes/sync-org/notes.org")
 
 ;; ---------------------------------------------------------------------------
 ;; Org rendering: LaTeX, images and Mermaid diagrams
