@@ -20,7 +20,7 @@ Before that use `ln -s ~dotfiles/firefox/userChrome.css [<route>/chrome/]` to cr
 
 ### Create HomeBrew file packages snapshot
 ```bash
-brew bundle dump --file=./Brewfile 
+brew bundle dump --file=./Brewfile
 
 ```
 ### Usage this snapshot to a fresh machine
