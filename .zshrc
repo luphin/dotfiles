@@ -210,3 +210,7 @@ done
 
 ## -- jupiter --
 alias jup='podman compose -f ~/Developer/jupyter/docker-compose.yml up -d && open "http://127.0.0.1:8888/lab?token=$(grep JUPYTER_TOKEN ~/Developer/jupyter/.env | cut -d= -f2)"'
+
+## -- tmux --
+# Project picker: switch to / create a tmux session (prefix + f inside tmux)
+alias ts="~/.config/tmux/sessionizer.sh"
