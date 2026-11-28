@@ -111,12 +111,13 @@ source $ZSH/oh-my-zsh.sh
 
 # History setup 
 HISTFILE=$HOME/.zhistory
-SAVEHIST=1000
-HISTSIZE=999
+SAVEHIST=50000
+HISTSIZE=50000   # must be >= SAVEHIST
 setopt share_history
 setopt hist_expire_dups_first
 setopt hist_ignore_dups
 setopt hist_verify
+setopt hist_ignore_space   # commands starting with a space are not saved
 
 # Completion using arrow keys (based on history)
 bindkey '^[[A' history-search-backward
@@ -144,10 +145,17 @@ eval "$(zoxide init zsh)"
 # -- pyenv -- link https://github.com/pyenv/pyenv?tab=readme-ov-file#getting-pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+# --no-rehash: ~136ms -> ~44ms. Run `pyenv rehash` after installing a version/package with CLI tools
+eval "$(pyenv init - --no-rehash zsh)"
 
 # -- kubernetes - kibectl  autocomplete -- 
-source <(kubectl completion zsh)
+# Cached: regenerated only when the kubectl binary changes (~30ms saved)
+_kubectl_comp=$HOME/.cache/zsh/_kubectl
+if [[ ! -s $_kubectl_comp || ${commands[kubectl]} -nt $_kubectl_comp ]]; then
+  mkdir -p ${_kubectl_comp:h} && kubectl completion zsh >| $_kubectl_comp
+fi
+source $_kubectl_comp
+unset _kubectl_comp
 
 # -- bun --
 export BUN_INSTALL="$HOME/.bun"
