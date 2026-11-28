@@ -5,7 +5,7 @@ return {
 		"hrsh7th/cmp-nvim-lsp",
 	},
 	config = function()
-		-- Capabilities de nvim-cmp para todos los servidores
+		-- nvim-cmp capabilities for every server
 		vim.lsp.config("*", {
 			capabilities = require("cmp_nvim_lsp").default_capabilities(),
 		})
@@ -22,8 +22,8 @@ return {
 				"pyright",
 				"astro",
 			},
-			-- Activa los servidores instalados en mason, salvo los excluidos.
-			-- pylsp: duplica diagnósticos con pyright.
+			-- Enable every server installed via mason, except the excluded ones.
+			-- pylsp: duplicates pyright diagnostics.
 			automatic_enable = {
 				exclude = { "pylsp" },
 			},

@@ -1,4 +1,3 @@
-# Add this to the .../lazygit/config.yml
 customCommands:
   # retrieved from: https://github.com/jesseduffield/lazygit/wiki/Custom-Commands-Compendium#conventional-commit
   - key: "<c-v>"
