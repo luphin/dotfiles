@@ -46,23 +46,57 @@
 
 (setq org-roam-file-extensions '("org"))
 
-;; (use-package! pangu-spacing
-;;   :ensure t
-;;   :config
-;;   (global-pangu-spacing-mode 1))
+;; Agenda: org notes in ~/notes/org, ~/notes/roam and ~/notes/sync (GTD).
+;; Moved here from custom.el.
+(defun my/org-agenda-refresh-files (&rest _)
+  "Use every .org file under ~/notes/{org,roam,sync-org} as an agenda file.
+Recomputed each time the agenda opens, so new notes are picked up without restarting."
+  (setq org-agenda-files
+        (mapcan (lambda (dir)
+                  (when (file-directory-p dir)
+                    (directory-files-recursively dir "\\.org\\'")))
+                '("~/notes/org" "~/notes/roam" "~/notes/sync-org"))))
+(advice-add 'org-agenda :before #'my/org-agenda-refresh-files)
+(my/org-agenda-refresh-files)
 
-;; (cl-defmethod org-roam-node-type ((node org-roam-node))
-;;   "Return the TYPE of NODE."
-;;   (condition-case nil
-;;       (file-name-nondirectory
-;;        (directory-file-name
-;;         (file-name-directory
-;;          (file-relative-name (org-roam-node-file node) org-roam-directory))))
-;;     (error "")))
-;;
-(setq org-roam-node-display-template
-      (concat "${type:15} ${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
+;; Capture into the Syncthing folder (~/notes/sync-org) so tasks reach the phone (beorg).
+(setq +org-capture-todo-file "~/notes/sync-org/todo.org"
+      +org-capture-notes-file "~/notes/sync-org/refile.org")
 
+;; ---------------------------------------------------------------------------
+;; Org rendering: LaTeX, images and Mermaid diagrams
+;; (org-download from +dragndrop uses Doom's defaults: attachments by note ID)
+;; ---------------------------------------------------------------------------
+(after! org
+  ;; LaTeX: crisp SVG previews (dvisvgm), rendered when the file opens
+  (setq org-preview-latex-default-process 'dvisvgm
+        org-startup-with-latex-preview t
+        ;; Images: show inline; default width, override per image with
+        ;; #+attr_org: :width 300
+        org-startup-with-inline-images t
+        org-image-actual-width '(600))
+  (plist-put org-format-latex-options :scale 1.4)
+  ;; Mermaid: C-c C-c on a block renders the image below it, no confirmation
+  ;;   #+begin_src mermaid :file images/diagram.svg
+  (setq org-confirm-babel-evaluate
+        (lambda (lang _body) (not (string= lang "mermaid"))))
+  (add-hook 'org-babel-after-execute-hook #'org-redisplay-inline-images))
+
+;; Attachments: headings inherit the note's ID -> one attachment folder per note
+;; (pasted images and diagrams end up together in org/.attach/<id>/)
+(setq org-attach-use-inheritance t)
+
+;; Mermaid blocks write to the note's attachment folder by default and create
+;; missing dirs, so you only write :file — e.g. #+begin_src mermaid :file flow.svg
+(setq org-babel-default-header-args:mermaid
+      '((:results . "file") (:exports . "results") (:dir . attach) (:mkdirp . "yes")))
+
+;; Show LaTeX source while the cursor is inside a formula, the preview elsewhere
+(add-hook 'org-mode-hook #'org-fragtog-mode)
+
+;; ---------------------------------------------------------------------------
+;; Org-roam
+;; ---------------------------------------------------------------------------
 (setq org-roam-capture-templates
       '(("m" "main" plain "%?"
          :if-new (file+head "main/${slug}.org"
@@ -84,45 +118,41 @@
                             "#+title: ${title}\n")
          :unnarrowed t)))
 
-(use-package org-roam
-  :ensure t
-  :custom
-  (org-roam-directory (file-truename "~/notes/roam/"))
-  :bind (("C-c n l" . org-roam-buffer-toggle)
-         ("C-c n f" . org-roam-node-find)
-         ("C-c n g" . org-roam-graph)
-         ("C-c n i" . org-roam-node-insert)
-         ("C-c n c" . org-roam-capture)
-         ;; Dailies
-         ("C-c n j" . org-roam-dailies-capture-today))
-  :config
-  ;; If you're using a vertical completion framework, you might want a more informative completion interface
-  (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:20}" 'face 'org-tag)))
-  (org-roam-db-autosync-mode)
-  ;; If using org-roam-protocol
+(after! org-roam
+  ;; Node type = the note's folder (main / reference / articles / project)
+  (cl-defmethod org-roam-node-type ((node org-roam-node))
+    "Return the TYPE of NODE."
+    (condition-case nil
+        (file-name-nondirectory
+         (directory-file-name
+          (file-name-directory
+           (file-relative-name (org-roam-node-file node) org-roam-directory))))
+      (error "")))
+  (setq org-roam-node-display-template
+        (concat "${type:15} ${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
+  (org-roam-db-autosync-mode +1)
   (require 'org-roam-protocol))
 
+;; Your C-c n bindings (Doom also has them under SPC n r)
+(map! "C-c n l" #'org-roam-buffer-toggle
+      "C-c n f" #'org-roam-node-find
+      "C-c n g" #'org-roam-graph
+      "C-c n i" #'org-roam-node-insert
+      "C-c n c" #'org-roam-capture
+      "C-c n j" #'org-roam-dailies-capture-today)
+
+;; Graph view in the browser, opened on demand: M-x org-roam-ui-open
 (use-package! org-roam-ui
   :after org-roam
-  :hook (org-roam-mode . org-roam-ui-mode)
   :config
   (setq org-roam-ui-sync-theme t
         org-roam-ui-follow t
         org-roam-ui-update-on-save t
-        org-roam-ui-open-on-start t))
+        org-roam-ui-open-on-start nil))
 
-(use-package vterm
-  :ensure t
-  :commands vterm)
-
-;; Activate converts Romaji keystrokes directly into Japanese characters
+;; Input method: toggle with C-\ (Emacs default). The old "qq" insert-mode
+;; dispatch was removed: it delayed every typed "q" by 0.25s.
 ;; (setq default-input-method "japanese")
-
-(general-define-key
- :states 'insert
- "q" (general-key-dispatch 'self-insert-command
-       :timeout 0.25
-       "q" 'toggle-input-method))
 
 ;; Dictionaries configuration
 (after! ispell
