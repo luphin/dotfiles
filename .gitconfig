@@ -1,5 +1,5 @@
 [init]
-	defaultBrach = main
+	defaultBranch = main
 [core]
 	excludesFile = ~/.gitignore
 	editor = nvim
