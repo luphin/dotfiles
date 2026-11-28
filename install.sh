@@ -92,5 +92,10 @@ for file_name in "${HOME_FILES[@]}"; do
     fi
 done
 
+# --- c) Enlazar archivos independientes ---
+# Lazygit (macOS: ~/Library/Application Support/lazygit, Linux: ~/.config/lazygit)
+LAZYGIT_DIR="$(lazygit --print-config-dir 2>/dev/null || echo "$HOME/Library/Application Support/lazygit")"
+create_symlink "$DOTFILES_DIR/lazygit/config.yml" "$LAZYGIT_DIR/config.yml" "FILE"
+
 echo "---"
 echo "Instalación completada. Reinicia tu shell o ejecuta 'source ~/.zshrc' para aplicar los cambios."
