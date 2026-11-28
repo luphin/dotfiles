@@ -207,3 +207,6 @@ _search() {
 for key in ${(k)SEARCH_ENGINES}; do
   alias $key="_search $key"
 done
+
+## -- jupiter --
+alias jup='podman compose -f ~/Developer/jupyter/docker-compose.yml up -d && open "http://127.0.0.1:8888/lab?token=$(grep JUPYTER_TOKEN ~/Developer/jupyter/.env | cut -d= -f2)"'
