@@ -1,5 +1,3 @@
-# Result of : brew bundle dump --file=./Brewfile
-
 tap "anomalyco/tap"
 tap "d12frosted/emacs-plus", trusted: true
 tap "derailed/k9s"
@@ -38,7 +36,7 @@ brew "fzf"
 brew "gcc"
 # Distributed revision control system
 brew "git"
-# Syntax-highlighting pager for git, diff, and grep output
+# Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # GNU Transport Layer Security (TLS) Library
 brew "gnutls"
@@ -68,8 +66,6 @@ brew "llvm"
 brew "markdown"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node@24"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Package compiler and linker metadata toolkit
@@ -82,10 +78,6 @@ brew "pnpm"
 brew "podman"
 # Python version management
 brew "pyenv"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.12"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.13"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Static analysis and lint tool, for (ba)sh scripts
@@ -94,12 +86,12 @@ brew "shellcheck"
 brew "starship"
 # Official tldr client written in Rust
 brew "tlrc"
-# Parser generator tool (needed by nvim-treesitter main)
-brew "tree-sitter-cli"
 # Terminal multiplexer
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Parser generator tool
+brew "tree-sitter-cli"
 # Markup-based typesetting system
 brew "typst"
 # Validating, recursive, caching DNS resolver
@@ -112,12 +104,9 @@ brew "zlib"
 brew "zoxide"
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
-# A simple terminal UI for docker, written in Go
-brew "jesseduffield/lazydocker/lazydocker"
 cask "nikitabobko/tap/aerospace"
 # GNU Emacs text editor with patches
 cask "d12frosted/emacs-plus/emacs-plus-app"
-cask "font-meslo-lg-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Cross-platform Git credential storage for multiple hosting providers
