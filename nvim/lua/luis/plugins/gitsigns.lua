@@ -6,11 +6,20 @@ return {
 	"lewis6991/gitsigns.nvim",
 	opts = {
 		signs = {
-			add = { text = "+" },
-			change = { text = "~" },
-			delete = { text = "_" },
-			topdelete = { text = "‾" },
-			changedelete = { text = "~" },
+			add          = { text = '┃' },
+			change       = { text = '┃' },
+			delete       = { text = '_' },
+			topdelete    = { text = '‾' },
+			changedelete = { text = '~' },
+			untracked    = { text = '┆' },
+		},
+		signs_staged = {
+			add          = { text = '┃' },
+			change       = { text = '┃' },
+			delete       = { text = '_' },
+			topdelete    = { text = '‾' },
+			changedelete = { text = '~' },
+			untracked    = { text = '┆' },
 		},
 		on_attach = function(bufnr)
 			local gitsigns = require("gitsigns")
@@ -58,6 +67,9 @@ return {
 			map("n", "<leader>hD", function()
 				gitsigns.diffthis("@")
 			end, { desc = "git [D]iff against last commit" })
+			-- Text object: vih selects the hunk, dih deletes it, yih yanks it
+			map({ "o", "x" }, "ih", gitsigns.select_hunk, { desc = "git [i]nner [h]unk" })
+
 			-- Toggles
 			map("n", "<leader>tb", gitsigns.toggle_current_line_blame, { desc = "[T]oggle git show [b]lame line" })
 			map("n", "<leader>tD", gitsigns.preview_hunk_inline, { desc = "[T]oggle git show [D]eleted" })

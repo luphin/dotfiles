@@ -38,6 +38,8 @@ brew "fzf"
 brew "gcc"
 # Distributed revision control system
 brew "git"
+# Syntax-highlighting pager for git, diff, and grep output
+brew "git-delta"
 # GNU Transport Layer Security (TLS) Library
 brew "gnutls"
 # Graph visualization software from AT&T and Bell Labs
@@ -92,6 +94,8 @@ brew "shellcheck"
 brew "starship"
 # Official tldr client written in Rust
 brew "tlrc"
+# Parser generator tool (needed by nvim-treesitter main)
+brew "tree-sitter-cli"
 # Terminal multiplexer
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)

@@ -1,4 +1,4 @@
--- Keywords reconocidos (ejemplos):
+-- Recognized keywords (examples):
 -- BUG: este es un bug
 -- INFO: informacion
 -- WARNING: sera?

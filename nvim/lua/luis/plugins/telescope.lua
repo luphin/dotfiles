@@ -34,7 +34,7 @@ return {
 					["buffers"] = { sort_mru = true, ignore_current_buffer = true },
 				},
 			})
-			telescope.load_extension("fzf") -- después de setup()
+			telescope.load_extension("fzf") -- must run after setup()
 		end,
 
 		keys = {
