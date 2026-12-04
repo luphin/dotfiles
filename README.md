@@ -18,12 +18,16 @@ Before that use `ln -s ~dotfiles/firefox/userChrome.css [<route>/chrome/]` to cr
 
 ## Docs
 
-### Create HomeBrew file packages snapshot
-```bash
-brew bundle dump --file=./Brewfile
+### Homebrew
 
-```
-### Usage this snapshot to a fresh machine
+- `Brewfile` → core: shell + everything Neovim needs. Always install this one.
+- `Brewfile.extras` → machine-specific stuff (emacs, qmk, containers, terminals...). Uncomment what you need.
+
 ```bash
-brew bundle --file=~/Brewfile
+# Fresh machine
+brew bundle --file=~/dotfiles/Brewfile
+brew bundle --file=~/dotfiles/Brewfile.extras   # optional
+
+# See what's installed but not listed in either file (don't `dump` over Brewfile)
+cat Brewfile Brewfile.extras | brew bundle cleanup --file=-
 ```
