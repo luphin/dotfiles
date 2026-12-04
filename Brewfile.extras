@@ -1,0 +1,59 @@
+# =============================================================================
+# Brewfile.extras — machine-specific stuff. NOT installed by default.
+# Uncomment/install only what you need on the new machine:
+#   brew bundle --file=~/dotfiles/Brewfile.extras
+# =============================================================================
+
+# --- Emacs (Doom) ------------------------------------------------------------
+tap "d12frosted/emacs-plus", trusted: true
+cask "d12frosted/emacs-plus/emacs-plus-app"
+brew "libgccjit"   # native-comp
+brew "gnutls"
+brew "hunspell"    # spell checking
+brew "ispell"
+brew "ledger"      # ledger-mode
+brew "pandoc"
+brew "markdown"
+brew "graphviz"
+brew "pngpaste"
+
+# --- Terminals / window manager (decided per machine) -----------------------
+# cask "ghostty"
+# cask "kitty"
+# tap "nikitabobko/tap"
+# cask "nikitabobko/tap/aerospace"
+
+# --- Git ---------------------------------------------------------------------
+# cask "git-credential-manager"
+
+# --- Keyboard (QMK) ----------------------------------------------------------
+# tap "qmk/qmk"
+# tap "osx-cross/arm"
+# tap "osx-cross/avr"
+# brew "qmk/qmk/qmk"
+
+# --- Containers / Kubernetes -------------------------------------------------
+brew "podman"
+brew "docker-compose"
+brew "kubernetes-cli"
+
+# --- Compilers / build -------------------------------------------------------
+brew "cmake"
+brew "gcc"
+brew "llvm"
+brew "libomp"
+brew "pkgconf"
+brew "jpeg"
+brew "zlib"
+
+# --- Misc --------------------------------------------------------------------
+brew "bash"
+brew "btop"
+brew "fastfetch"
+brew "ffmpeg"
+brew "shellcheck"
+brew "tlrc"
+brew "unbound"
+tap "anomalyco/tap"
+brew "anomalyco/tap/opencode-v2", trusted: true
+npm "corepack"
