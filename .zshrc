@@ -152,12 +152,15 @@ export PATH="$PYENV_ROOT/shims:$PATH"
 
 # -- kubernetes - kibectl  autocomplete -- 
 # Cached: regenerated only when the kubectl binary changes (~30ms saved)
-_kubectl_comp=$HOME/.cache/zsh/_kubectl
-if [[ ! -s $_kubectl_comp || ${commands[kubectl]} -nt $_kubectl_comp ]]; then
-  mkdir -p ${_kubectl_comp:h} && kubectl completion zsh >| $_kubectl_comp
+# Skipped when kubectl isn't installed (it lives in Brewfile.extras)
+if (( $+commands[kubectl] )); then
+  _kubectl_comp=$HOME/.cache/zsh/_kubectl
+  if [[ ! -s $_kubectl_comp || ${commands[kubectl]} -nt $_kubectl_comp ]]; then
+    mkdir -p ${_kubectl_comp:h} && kubectl completion zsh >| $_kubectl_comp
+  fi
+  source $_kubectl_comp
+  unset _kubectl_comp
 fi
-source $_kubectl_comp
-unset _kubectl_comp
 
 # -- bun --
 export BUN_INSTALL="$HOME/.bun"
