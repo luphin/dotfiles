@@ -25,7 +25,8 @@ dir=$(cd "$dir" && pwd)
 name=$(basename "$dir" | tr '.:' '__')
 
 if ! tmux has-session -t "=$name" 2>/dev/null; then
-  tmux new-session -d -s "$name" -c "$dir" -n editor
+  tmux new-session -d -s "$name" -c "$dir" -n agent
+  tmux new-window -d -t "$name" -c "$dir" -n editor
   tmux send-keys -t "=$name:editor" 'nvim' C-m
   tmux new-window -d -t "=$name" -n run -c "$dir"
 fi
