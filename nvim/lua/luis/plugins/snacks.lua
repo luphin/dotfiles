@@ -1,5 +1,5 @@
 -- snacks.nvim: replaces dressing.nvim (archived) for vim.ui.input and vim.ui.select,
--- and renders images/diagrams in markdown. Every other snacks module stays off.
+-- and renders images/diagrams in markdown. Indent guides are configured in indent_line.lua.
 --   input  -> floating prompt for LSP rename (<leader>rn)
 --   picker -> vim.ui.select menus such as code actions (<leader>ca)
 --   image  -> inline images, Mermaid and LaTeX in markdown
