@@ -6,8 +6,10 @@
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
-(setq user-full-name "lszegarra"
-      user-mail-address "sebaszegarra@gmail.com")
+;; Name and email live in ~/.doom.private.el, outside this repo
+;; (setq user-full-name ""
+;;      user-mail-address "")
+(load (expand-file-name "~/.doom.private.el") t)
 
 
 ;; Doom exposes five (optional) variables for controlling fonts in Doom:
