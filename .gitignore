@@ -77,4 +77,5 @@ nvim-pack-lock.json
 
 # Claude Code
 .claude/*.local.json
+*.local.md
 **/.claude/settings.local.json
