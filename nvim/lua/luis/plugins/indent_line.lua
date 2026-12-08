@@ -28,16 +28,18 @@ return {
   ---@type snacks.Config
   opts = {
 		indent = {
-			enable = true,
-			char = "│",
-			hl = "SnacksIndent", -- dim color for all guides
-		},
-		scope = {
-			enabled = true,
-			char = "│",
-			hl = "Function", -- color of the current block's guide
-			underline = false,
-		},
-		animate = { enabled = false }, -- set true for the guide to "draw" itself
+			-- indent = {
+			-- 	enabled = true,
+			-- 	char = "│",
+			-- 	hl = "SnacksIndent", -- dim color for all guides
+			-- },
+			-- scope = {
+			-- 	enabled = true,
+			-- 	char = "│",
+			-- 	hl = "Function", -- color of the current block's guide
+			-- 	underline = false,
+			-- },
+			-- animate = { enabled = false }, -- set true for the guide to "draw" itself
+		}
   }
 }
