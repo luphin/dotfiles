@@ -3,13 +3,12 @@
 [core]
 	excludesFile = ~/.gitignore
 	editor = nvim
+	pager = delta
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
-[core]
-	pager = delta
 [interactive]
 	diffFilter = delta --color-only
 [delta]
@@ -21,6 +20,10 @@
 	colorMoved = default     # moved code is colored apart from added/removed
 [merge]
 	conflictStyle = zdiff3   # conflicts also show the base version
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
 # private last: it can override anything above
 [include]
 	path = ~/.gitconfig.private
